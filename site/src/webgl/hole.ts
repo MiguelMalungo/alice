@@ -148,6 +148,39 @@ const glowFrag = /* glsl */`
     #include <colorspace_fragment>
   }`;
 
+/**
+ * A cut-out photograph given a body. The flat card is swollen wherever the picture is opaque, row by row, as if each
+ * row were a slice of something round (a glass, a cup): a relief. Seen from the front it is the same photograph;
+ * turned a little, the near side comes forward and the far side falls away, and it reads as an object.
+ */
+function relief(img: CanvasImageSource, w: number, h: number) {
+  const C = 40, R = 56, W = 96;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = R;
+  const cx = cv.getContext('2d', { willReadFrequently: true })!;
+  cx.drawImage(img, 0, 0, W, R);
+  const px = cx.getImageData(0, 0, W, R).data;
+  const ext: [number, number][] = [];                       // per row: where the picture starts and ends, 0..1
+  for (let y = 0; y < R; y++) {
+    let l = -1, r = -1;
+    for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 48) { if (l < 0) l = x; r = x + 1; }
+    ext.push(l < 0 ? [0.5, 0.5] : [l / W, r / W]);
+  }
+  const at = (y: number) => ext[Math.max(0, Math.min(R - 1, y))];
+  const geo = new THREE.PlaneGeometry(w, h, C, R - 1);
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  for (let iy = 0; iy < R; iy++) {
+    // a little smoothing down the rows, so a straw or a spoon does not make a ridge
+    const l = (at(iy - 1)[0] + at(iy)[0] * 2 + at(iy + 1)[0]) / 4, r = (at(iy - 1)[1] + at(iy)[1] * 2 + at(iy + 1)[1]) / 4;
+    const half = (r - l) / 2, mid = (l + r) / 2;
+    const depth = Math.min(half * w, h * 0.2) * 0.85;       // about as deep as it is wide, within reason
+    for (let ix = 0; ix <= C; ix++) {
+      const t = half > 0.02 ? (ix / C - mid) / half : 2;
+      pos.setZ(iy * (C + 1) + ix, Math.abs(t) < 1 ? Math.pow(1 - t * t, 0.7) * depth : 0);
+    }
+  }
+  return geo;
+}
+
 async function loadTexture(url: string, repeat: boolean) {
   let tex: THREE.Texture;
   if ('createImageBitmap' in window) {              // decoded off the main thread
@@ -278,15 +311,19 @@ export async function startHole(canvas: HTMLCanvasElement, falls: HTMLElement[],
     { file: 'iced-matcha-strawberry', w: 751, h: 1024, size: 2.4 },
     { file: 'iced-matcha-mango', w: 658, h: 1024, size: 2.4 },
   ];
-  type Board = { mesh: THREE.Mesh; phase: number; sway: number; tilt: number; fall: number; slot: number; a: number; r: number; coin: boolean };
+  type Board = { mesh: THREE.Mesh; phase: number; sway: number; tilt: number; fall: number; slot: number; a: number; r: number; coin: boolean; cut: number };
   const billboards: Board[] = [];
   const texLoader = new THREE.TextureLoader();
-  const cutMat = (file: string) => {
-    const tex = texLoader.load(`${base}img/${file}.webp`);
+  const cutMat = (file: string, loaded?: (img: CanvasImageSource) => void) => {
+    const tex = texLoader.load(`${base}img/${file}.webp`, (t) => loaded?.(t.image as CanvasImageSource));
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     return new THREE.MeshBasicMaterial({ map: tex, color: '#fff3e0', transparent: true, alphaTest: 0.08, side: THREE.DoubleSide, depthWrite: false });
   };
-  const cutMats = cutouts.map((c) => cutMat('cut/' + c.file));
+  // each coffee starts as a flat card and gets its body once its photograph has arrived
+  const cutMats = cutouts.map((c, ci) => cutMat('cut/' + c.file, (img) => {
+    const body = relief(img, c.size * (c.w / c.h), c.size);
+    for (const b of billboards) if (b.cut === ci) { b.mesh.geometry.dispose(); b.mesh.geometry = body; }
+  }));
   const coinMat = cutMat('badge');
   falls.forEach((_, fi) => {
     const orders = [[0, 3, 1, 4, 2, 5], [4, 1, 5, 0, 3, 2]];        // a different order and side for each fall
@@ -294,13 +331,13 @@ export async function startHole(canvas: HTMLCanvasElement, falls: HTMLElement[],
       const c = cutouts[ci];
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(c.size * (c.w / c.h), c.size), cutMats[ci]);
       mesh.renderOrder = 2; scene.add(mesh);
-      billboards.push({ mesh, phase: rng(0, 6), sway: rng(0.04, 0.1), tilt: rng(0.18, 0.3) * (slot % 2 ? 1 : -1), fall: fi, slot,
-        a: (slot / (cutouts.length + 1)) * Math.PI * 2 + fi * 1.1 + rng(-0.25, 0.25), r: rng(1.5, 2.4), coin: false });
+      billboards.push({ mesh, phase: rng(0, 6), sway: rng(0.04, 0.1), tilt: rng(0.08, 0.16) * (slot % 2 ? 1 : -1), fall: fi, slot,
+        a: (slot / (cutouts.length + 1)) * Math.PI * 2 + fi * 1.1 + rng(-0.25, 0.25), r: rng(1.5, 2.4), coin: false, cut: ci });
     });
     const coin = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7 * (428 / 512)), coinMat);
     coin.renderOrder = 2; scene.add(coin);
     billboards.push({ mesh: coin, phase: rng(0, 6), sway: 0, tilt: 0, fall: fi, slot: cutouts.length,
-      a: (cutouts.length / (cutouts.length + 1)) * Math.PI * 2 + fi * 1.1, r: rng(1.3, 2.0), coin: true });
+      a: (cutouts.length / (cutouts.length + 1)) * Math.PI * 2 + fi * 1.1, r: rng(1.3, 2.0), coin: true, cut: -1 });
   });
   // where along the well each fall window looks: camera z at a given scroll position
   const zAtScroll = (y: number) => -(y / Math.max(ScrollTrigger.maxScroll(window), 1)) * (LENGTH - 20);
@@ -396,8 +433,9 @@ export async function startHole(canvas: HTMLCanvasElement, falls: HTMLElement[],
       b.mesh.quaternion.copy(camera.quaternion);                   // face the camera...
       if (b.coin) b.mesh.rotateY(time * 1.1 + b.phase);             // ...except the coin, which keeps turning
       else {
-        b.mesh.rotateY(b.tilt + Math.sin(time * 0.5 + b.phase) * 0.08);  // ...at a slight angle so the board reads as solid
-        b.mesh.rotateZ(Math.sin(time * 0.7 + b.phase) * b.sway);          // and hangs and sways a little
+        b.mesh.rotateY(b.tilt + Math.sin(time * 0.55 + b.phase) * 0.36);  // ...turning a little from side to side: it has a body
+        b.mesh.rotateX(Math.sin(time * 0.4 + b.phase * 1.3) * 0.1);
+        b.mesh.rotateZ(Math.sin(time * 0.7 + b.phase) * b.sway);           // and hangs and sways a little
       }
     }
     motes.rotation.z = time * 0.02;
