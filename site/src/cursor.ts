@@ -17,7 +17,10 @@ export function initCursor() {
   gsap.set(chain, { svgOrigin: '55 44' });
   const swing = gsap.quickTo(chain, 'rotation', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
   const tilt = gsap.quickTo(lens, 'rotation', { duration: 0.5, ease: 'power3' });
-  const zoom = gsap.quickTo(lens, 'scale', { duration: 0.3, ease: 'power3' });
+  // quickTo cannot drive the shorthand "scale" (it warned on every pointer move and did nothing): one per axis
+  const zoomX = gsap.quickTo(lens, 'scaleX', { duration: 0.3, ease: 'power3' });
+  const zoomY = gsap.quickTo(lens, 'scaleY', { duration: 0.3, ease: 'power3' });
+  const zoom = (v: number) => { zoomX(v); zoomY(v); };
   let lastX = pos.x, lastT = performance.now();
 
   window.addEventListener('pointermove', (e) => {

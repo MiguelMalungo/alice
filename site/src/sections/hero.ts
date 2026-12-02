@@ -1,7 +1,11 @@
 import { gsap, ScrollTrigger, isTouch, reducedMotion } from '../scroll';
 
-/** Hero: wordmark draws in, rabbit breathes and follows the cursor, first scroll dives into the hole. */
-export function initHero() {
+/**
+ * Hero: wordmark draws in, rabbit breathes and follows the cursor, first scroll dives into the hole.
+ * Returns the intro's controls, or nothing when motion is reduced. `quiet` settles once the intro is over
+ * (or the visitor has started scrolling): the moment the rabbit hole's heavy set-up may take the main thread.
+ */
+export function initHero(): { play: () => void; finish: () => void; quiet: Promise<void> } | undefined {
   const hero = document.getElementById('hero')!;
   const inner = hero.querySelector<HTMLElement>('.hero__inner')!;
   const hole = document.getElementById('hole')!;
@@ -22,7 +26,8 @@ export function initHero() {
   if (reducedMotion) return;
 
   // breathing loop + twinkle
-  gsap.to(rabbitImg, { scale: 1.018, rotation: -0.8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  // breathes in, not out: the rabbit is never drawn larger than its first paint, so browsers keep that as its arrival time
+  gsap.to(rabbitImg, { scale: 0.98, rotation: -0.8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   gsap.to(sparkles.children, { opacity: 0.15, scale: 0.6, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: 0.25, from: 'random' } });
   gsap.to(cue.querySelector('i'), { scaleY: 0.2, transformOrigin: '50% 0', duration: 1, ease: 'power2.in', yoyo: true, repeat: -1, repeatDelay: 2.4 });
 
@@ -38,25 +43,34 @@ export function initHero() {
     }, { passive: true });
   }
 
-  // page-load sequence (called after the preloader)
-  const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
+  let hush: () => void = () => {};
+  const quiet = new Promise<void>((r) => { hush = r; });
+
+  // page-load sequence. Built only when the loader is about to lift: until then the hero stays painted as plain
+  // HTML underneath it (so the browser can show and measure it early), and nothing is hidden before it has to be.
+  let intro: gsap.core.Timeline | null = null;
+  const build = () => intro ?? (intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: () => armDive() })
     // the wordmark writes itself in, left to right, like a signature
     .fromTo('.wordmark__img', { clipPath: 'inset(-10% 100% -10% 0)', opacity: 0.6, y: 10 }, { clipPath: 'inset(-10% 0% -10% 0)', opacity: 1, y: 0, duration: 1.4, ease: 'power2.inOut' })
     .from(hole, { scaleX: 0.2, scaleY: 0.1, opacity: 0, duration: 0.8, ease: 'power4.out', clearProps: 'all' }, '-=0.6')
-    .from(rabbit, { y: -90, opacity: 0, duration: 0.9, ease: 'back.out(1.4)', clearProps: 'all' }, '-=0.6')
+    .from(rabbit, { y: -90, opacity: 0, scale: 0.9, duration: 0.9, ease: 'back.out(1.4)', clearProps: 'all' }, '-=0.6')
     .from(sparkles.children, { opacity: 0, scale: 0, duration: 0.5, stagger: 0.05, ease: 'back.out(2)' }, '-=0.5')
-    .from(['.hero__title', '.hero__lede', '.hero__q', '.ctas', '.scrollcue'], { opacity: 0, y: 24, duration: 0.8, stagger: 0.1 }, '-=0.5');
+    .from(['.hero__title', '.hero__lede', '.hero__q', '.ctas', '.scrollcue'], { opacity: 0, y: 24, duration: 0.8, stagger: 0.1 }, '-=0.5'));
 
   // the dive: pin the hero, the hole swallows the screen, the rabbit drops in.
   // Built only after the intro has finished so the scrub records the resting values, not the intro's hidden ones.
   let armed = false;
   const armDive = () => {
-    if (armed) return; armed = true;
+    if (armed) return; armed = true; hush();
     gsap.timeline({
       scrollTrigger: {
         trigger: hero, start: 'top top', end: '+=120%', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: (self) => { hero.style.background = self.progress > 0.79 ? 'transparent' : ''; },
-        onLeaveBack: () => { hero.style.background = ''; },
+        // this pin is made last (after the intro) but sits first on the page: it must be measured first, or every
+        // trigger below it is placed as if the pin's extra scroll were not there, and fires a screen too early
+        refreshPriority: 1,
+        // the ground opens late in the dive; the well behind it starts drawing a little before (see webgl/hole.ts)
+        onUpdate: (self) => { hero.style.background = self.progress > 0.79 ? 'transparent' : ''; hero.dataset.dive = self.progress > 0.5 ? '1' : ''; },
+        onLeaveBack: () => { hero.style.background = ''; hero.dataset.dive = ''; },
       },
     })
       .to(cue, { opacity: 0, duration: 0.1 }, 0)
@@ -77,12 +91,12 @@ export function initHero() {
       .to(veil, { opacity: 0, duration: 0.2, ease: 'none' }, 0.8);
     ScrollTrigger.refresh();
   };
-  intro.eventCallback('onComplete', armDive);
   // if someone scrolls before the intro ends, finish it and arm immediately
-  window.addEventListener('wheel', () => { if (!armed) { intro.progress(1); armDive(); } }, { passive: true, once: true });
-  window.addEventListener('touchmove', () => { if (!armed) { intro.progress(1); armDive(); } }, { passive: true, once: true });
+  const hurry = () => { if (!armed && intro) { intro.progress(1); armDive(); } };
+  window.addEventListener('wheel', hurry, { passive: true, once: true });
+  window.addEventListener('touchmove', hurry, { passive: true, once: true });
 
   ScrollTrigger.addEventListener('refreshInit', () => { hero.style.background = ''; });
 
-  return intro;
+  return { play: () => { build().play(); }, finish: () => { build().progress(1); armDive(); }, quiet };
 }

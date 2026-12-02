@@ -1,3 +1,8 @@
 node_modules
 dist
 .DS_Store
+
+# the rabbit hole's big intermediates: rebuilt by `npm run atlas` and `npm run well` (the two .json files beside them are kept)
+models-src/*.png
+models-src/*.glb
+__pycache__

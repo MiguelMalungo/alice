@@ -16,9 +16,13 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-# Compress text
+# The rabbit hole's model, and the fonts
+AddType model/gltf-binary .glb
+AddType font/woff2 .woff2
+
+# Compress text (and the model, which squeezes by another third)
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json model/gltf-binary
 </IfModule>
 
 # Cache: hashed assets forever, images for a month, the page itself always fresh
@@ -31,6 +35,8 @@ Options -Indexes
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType model/gltf-binary "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -39,4 +45,4 @@ Options -Indexes
   Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html

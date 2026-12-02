@@ -20,10 +20,9 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
-  <link rel="preload" as="image" href="/img/rabbit.webp" type="image/webp">
+  <link rel="preload" href="/fonts/im-fell-english-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lora-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/img/rabbit-sm.webp" type="image/webp">
   <link rel="preload" as="image" href="/img/wordmark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
@@ -32,7 +31,6 @@
 
   <!-- Preloader: pocket watch -->
   <div class="loader" id="loader" aria-hidden="true">
-    <img class="loader__badge" src="/img/badge.webp" alt="" width="512" height="428">
     <div class="loader__watch">
       <svg viewBox="0 0 120 120" class="watch watch--loader">
         <circle cx="60" cy="60" r="52" class="watch__case"/>
@@ -50,12 +48,12 @@
       <div class="loader__pct"><span id="loaderPct">0</span></div>
       <div class="loader__hint">Estou atrasado, estou atrasado…</div>
     </div>
-    <img class="loader__rabbit" src="/img/rabbit-sm.webp" alt="" width="600" height="810">
+    <img class="loader__rabbit" src="/img/rabbit-sm.webp" alt="" width="445" height="600">
   </div>
 
   <!-- WebGL tunnel (decorative) -->
-  <canvas id="tunnel" class="tunnel" aria-hidden="true"></canvas>
   <div class="tunnel-fallback" aria-hidden="true"></div>
+  <canvas id="tunnel" class="tunnel" aria-hidden="true"></canvas>
 
   <!-- Custom cursor -->
   <div class="cursor" id="cursor" aria-hidden="true">
@@ -118,7 +116,7 @@
           <div class="sparkles" id="sparkles"></div>
           <div class="rabbit" id="rabbit">
             <img class="rabbit__shadow" src="/img/rabbit-shadow.webp" alt="" width="1140" height="320">
-            <img class="rabbit__img" src="/img/rabbit.webp" alt="O Coelho Branco, de cartola na mão, à beira do buraco" width="1186" height="1600" fetchpriority="high">
+            <img class="rabbit__img" src="/img/rabbit-sm.webp" alt="O Coelho Branco, de cartola na mão, à beira do buraco" width="445" height="600" fetchpriority="high">
           </div>
         </div>
 
@@ -146,12 +144,12 @@
         <p class="lead reveal">Tudo começou com uma chávena de café e uma ideia um pouco… maluca<br>(mas as melhores ideias são sempre assim, não são?).</p>
         <div class="story">
           <figure class="frame frame--tilt-l story__frame" data-ripple>
-            <img src="/img/p-logo-parede.webp" alt="O coelho e o nome Alice in Brewland em néon na parede, com uma mesa de brunch por baixo" width="970" height="1600" loading="lazy">
+            <img style="background-color:#8e7561" src="/img/p-logo-parede.webp" srcset="/img/p-logo-parede-640.webp 640w, /img/p-logo-parede.webp 970w" sizes="(max-width: 640px) 235px, 314px" alt="O coelho e o nome Alice in Brewland em néon na parede, com uma mesa de brunch por baixo" width="970" height="1600" loading="lazy">
           </figure>
           <figure class="story__quote">
             <blockquote class="quote reveal">“Não vale a pena voltar a ontem: nessa altura eu era outra pessoa.”</blockquote>
             <figcaption>Lewis Carroll, nas costas de quem faz o café</figcaption>
-            <img class="story__barista" src="/img/p-barista.webp" alt="Barista de costas junto à máquina, com a frase de Carroll na t-shirt" width="1571" height="1600" loading="lazy">
+            <img style="background-color:#504c49" class="story__barista" src="/img/p-barista.webp" srcset="/img/p-barista-640.webp 640w, /img/p-barista.webp 1571w" sizes="(max-width: 640px) 195px, 282px" alt="Barista de costas junto à máquina, com a frase de Carroll na t-shirt" width="1571" height="1600" loading="lazy">
           </figure>
         </div>
 
@@ -173,16 +171,16 @@
         <div class="split__media">
           <div class="lantern frame frame--tilt-l" id="lantern" data-cursor="Roda a manivela">
             <div class="lantern__stage">
-              <img class="lantern__frame is-on" src="/img/lantern/l-01.webp" alt="Um casal ao brunch sob o néon Alice in Brewland" width="1400" height="933" fetchpriority="low">
-              <img class="lantern__frame" src="/img/lantern/l-02.webp" alt="O'Porto Iced Latte com pastel de nata, sob folhas" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-03.webp" alt="Ovos beneditinos, bowl, sumo e café" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-04.webp" alt="Panqueca Alice com sumo e latte" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-05.webp" alt="Hambúrguer e ovos turcos sob o logótipo" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-06.webp" alt="A máquina de café e a sala por trás" width="1400" height="1046" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-07.webp" alt="A esplanada, com um cão à mesa" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-08.webp" alt="Uma colaboradora com panquecas na sala cheia" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-09.webp" alt="Bowl de iogurte, livro e matcha vistos de cima" width="1400" height="1000" loading="lazy">
-              <img class="lantern__frame" src="/img/lantern/l-10.webp" alt="Um hambúrguer na mão" width="1400" height="1000" loading="lazy">
+              <img class="lantern__frame is-on" src="/img/lantern/l-01.webp" srcset="/img/lantern/l-01-960.webp 960w, /img/lantern/l-01.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="Um casal ao brunch sob o néon Alice in Brewland" width="1400" height="933" fetchpriority="low">
+              <img style="background-color:#65632e" class="lantern__frame" src="/img/lantern/l-02.webp" srcset="/img/lantern/l-02-960.webp 960w, /img/lantern/l-02.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="O'Porto Iced Latte com pastel de nata, sob folhas" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#9b683b" class="lantern__frame" src="/img/lantern/l-03.webp" srcset="/img/lantern/l-03-960.webp 960w, /img/lantern/l-03.webp 1400w" sizes="(max-width: 640px) 272px, 481px" alt="Ovos beneditinos, bowl, sumo e café" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#a85f23" class="lantern__frame" src="/img/lantern/l-04.webp" srcset="/img/lantern/l-04-960.webp 960w, /img/lantern/l-04.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="Panqueca Alice com sumo e latte" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#9d6f45" class="lantern__frame" src="/img/lantern/l-05.webp" srcset="/img/lantern/l-05-960.webp 960w, /img/lantern/l-05.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="Hambúrguer e ovos turcos sob o logótipo" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#93633b" class="lantern__frame" src="/img/lantern/l-06.webp" srcset="/img/lantern/l-06-960.webp 960w, /img/lantern/l-06.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="A máquina de café e a sala por trás" width="1400" height="1046" loading="lazy">
+              <img style="background-color:#7d6449" class="lantern__frame" src="/img/lantern/l-07.webp" srcset="/img/lantern/l-07-960.webp 960w, /img/lantern/l-07.webp 1400w" sizes="(max-width: 640px) 278px, 358px" alt="A esplanada, com um cão à mesa" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#734a26" class="lantern__frame" src="/img/lantern/l-08.webp" srcset="/img/lantern/l-08-640.webp 640w, /img/lantern/l-08.webp 1400w" sizes="(max-width: 640px) 152px, 269px" alt="Uma colaboradora com panquecas na sala cheia" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#9e8265" class="lantern__frame" src="/img/lantern/l-09.webp" srcset="/img/lantern/l-09-960.webp 960w, /img/lantern/l-09.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="Bowl de iogurte, livro e matcha vistos de cima" width="1400" height="1000" loading="lazy">
+              <img style="background-color:#8b5e3b" class="lantern__frame" src="/img/lantern/l-10.webp" srcset="/img/lantern/l-10-960.webp 960w, /img/lantern/l-10.webp 1400w" sizes="(max-width: 640px) 80vw, 482px" alt="Um hambúrguer na mão" width="1400" height="1000" loading="lazy">
               <div class="lantern__vignette"></div>
             </div>
             <button class="lantern__crank" id="crank" aria-label="Passar à imagem seguinte">
@@ -191,7 +189,7 @@
             <span class="lantern__count" id="lanternCount">1 / 10</span>
           </div>
           <figure class="frame frame--peek" data-ripple>
-            <img src="/img/p-sala.webp" alt="A sala com chão em xadrez e cadeiras de rattan" width="1080" height="1423" loading="lazy">
+            <img style="background-color:#a49078" src="/img/p-sala.webp" srcset="/img/p-sala-640.webp 640w, /img/p-sala.webp 1080w" sizes="(max-width: 640px) 151px, 267px" alt="A sala com chão em xadrez e cadeiras de rattan" width="1080" height="1423" loading="lazy">
           </figure>
         </div>
         <div class="split__text">
@@ -209,15 +207,15 @@
       <div class="strip-wrap">
         <button class="strip__nav strip__nav--l" aria-label="Fotografias anteriores" data-cursor="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="strip__nav strip__nav--r" aria-label="Mais fotografias" data-cursor="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="strip" data-dir="-1" aria-label="Fotografias do espaço">
+      <div class="strip" data-dir="-1" role="region" tabindex="0" aria-label="Fotografias do espaço">
         <div class="strip__track">
-          <figure class="polaroid"><img src="/img/g-lamps.webp" alt="Candeeiros de rattan sobre a sala ao fim da tarde" width="1050" height="1400" loading="lazy"><figcaption>A sala, ao fim da tarde</figcaption></figure>
-          <figure class="polaroid"><img src="/img/g-guests-rabbit-3.webp" alt="Três clientes à mesa com o Coelho Branco" width="1240" height="826" loading="lazy"><figcaption>Convidados ilustres</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-pancakes-napkin.webp" alt="Pudim de chia com fruta sobre um guardanapo com o logótipo" width="1199" height="1600" loading="lazy"><figcaption>Sobre o guardanapo da casa</figcaption></figure>
-          <figure class="polaroid"><img src="/img/g-guests-rabbit-2.webp" alt="Duas amigas e o Coelho Branco com o seu relógio" width="1024" height="1024" loading="lazy"><figcaption>O Coelho Branco veio ao brunch</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-brunch-2.webp" alt="Um bowl de fruta segurado sobre o chão em xadrez" width="1199" height="1600" loading="lazy"><figcaption>Sobre o xadrez</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-entrada.webp" alt="A fachada verde com o logótipo no vidro" width="1200" height="1600" loading="lazy"><figcaption>A porta, na Rua do Almada</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-macha.webp" alt="Um matcha gelado em copo de vidro, com palhinha às riscas" width="1199" height="1600" loading="lazy"><figcaption>Matcha Latte</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#977d5f" src="/img/g-lamps.webp" srcset="/img/g-lamps-640.webp 640w, /img/g-lamps.webp 1050w" sizes="(max-width: 640px) 194px, 253px" alt="Candeeiros de rattan sobre a sala ao fim da tarde" width="1050" height="1400" loading="lazy"><figcaption>A sala, ao fim da tarde</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#816b50" src="/img/g-guests-rabbit-3.webp" srcset="/img/g-guests-rabbit-3-640.webp 640w, /img/g-guests-rabbit-3.webp 1240w" sizes="(max-width: 640px) 194px, 253px" alt="Três clientes à mesa com o Coelho Branco" width="1240" height="826" loading="lazy"><figcaption>Convidados ilustres</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#b5a99d" src="/img/p-pancakes-napkin.webp" srcset="/img/p-pancakes-napkin-640.webp 640w, /img/p-pancakes-napkin.webp 1199w" sizes="(max-width: 640px) 194px, 253px" alt="Pudim de chia com fruta sobre um guardanapo com o logótipo" width="1199" height="1600" loading="lazy"><figcaption>Sobre o guardanapo da casa</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#9b6f4e" src="/img/g-guests-rabbit-2.webp" srcset="/img/g-guests-rabbit-2-640.webp 640w, /img/g-guests-rabbit-2.webp 1024w" sizes="(max-width: 640px) 194px, 253px" alt="Duas amigas e o Coelho Branco com o seu relógio" width="1024" height="1024" loading="lazy"><figcaption>O Coelho Branco veio ao brunch</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#866b46" src="/img/p-brunch-2.webp" srcset="/img/p-brunch-2-640.webp 640w, /img/p-brunch-2.webp 1199w" sizes="(max-width: 640px) 194px, 253px" alt="Um bowl de fruta segurado sobre o chão em xadrez" width="1199" height="1600" loading="lazy"><figcaption>Sobre o xadrez</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#7a623e" src="/img/p-entrada.webp" srcset="/img/p-entrada-640.webp 640w, /img/p-entrada.webp 1200w" sizes="(max-width: 640px) 148px, 224px" alt="A fachada verde com o logótipo no vidro" width="1200" height="1600" loading="lazy"><figcaption>A porta, na Rua do Almada</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#af967a" src="/img/p-macha.webp" srcset="/img/p-macha-640.webp 640w, /img/p-macha.webp 1199w" sizes="(max-width: 640px) 194px, 253px" alt="Um matcha gelado em copo de vidro, com palhinha às riscas" width="1199" height="1600" loading="lazy"><figcaption>Matcha Latte</figcaption></figure>
         </div></div>
         <p class="strip__hint" aria-hidden="true">Arrasta ou desliza <span>→</span></p>
       </div>
@@ -234,37 +232,37 @@
           <p class="reveal">Na nossa mesa cabem todos os personagens:</p>
 
           <div class="menu" id="menu">
-            <button class="mcard" data-suit="♥" data-cursor="Come-me" aria-label="Brunch Alice: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♥</span><span class="mcard__name">Brunch Alice<small>25,50 €</small></span><span class="mcard__corner mcard__corner--b">♥</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/ovos-beneditinos.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">Ovos Benedict com peru fumado, panqueca Alice, bowl de iogurte e bebida à escolha</span></span>
+            <button class="mcard" data-suit="♥" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♥</span><span class="mcard__name">Brunch Alice<small>25,50 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♥</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#9c693b" src="/img/menu/ovos-beneditinos.webp" srcset="/img/menu/ovos-beneditinos-640.webp 640w, /img/menu/ovos-beneditinos.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">Ovos Benedict com peru fumado, panqueca Alice, bowl de iogurte e bebida à escolha</span></span>
             </button>
-            <button class="mcard" data-suit="♠" data-cursor="Come-me" aria-label="Benedict de Salmão: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♠</span><span class="mcard__name">Benedict de Salmão<small>12,00 €</small></span><span class="mcard__corner mcard__corner--b">♠</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/salmon-benedict.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">ovos escalfados, salmão fumado e molho holandês em pão de massa-mãe</span></span>
+            <button class="mcard" data-suit="♠" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♠</span><span class="mcard__name">Benedict de Salmão<small>12,00 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♠</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#907c3d" src="/img/menu/salmon-benedict.webp" srcset="/img/menu/salmon-benedict-640.webp 640w, /img/menu/salmon-benedict.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">ovos escalfados, salmão fumado e molho holandês em pão de massa-mãe</span></span>
             </button>
-            <button class="mcard" data-suit="♦" data-cursor="Come-me" aria-label="Panquecas Alice: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♦</span><span class="mcard__name">Panquecas Alice<small>9,90 €</small></span><span class="mcard__corner mcard__corner--b">♦</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/panquecas.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">brownie de chocolate, gelado de baunilha, frutos vermelhos e caramelo salgado</span></span>
+            <button class="mcard" data-suit="♦" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♦</span><span class="mcard__name">Panquecas Alice<small>9,90 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♦</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#a96023" src="/img/menu/panquecas.webp" srcset="/img/menu/panquecas-640.webp 640w, /img/menu/panquecas.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">brownie de chocolate, gelado de baunilha, frutos vermelhos e caramelo salgado</span></span>
             </button>
-            <button class="mcard" data-suit="♣" data-cursor="Come-me" aria-label="Hambúrguer Mad Hatter: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♣</span><span class="mcard__name">Hambúrguer Mad Hatter<small>13,00 €</small></span><span class="mcard__corner mcard__corner--b">♣</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/hamburguer.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">queijo da ilha, cebola caramelizada, jalapeños e maionese</span></span>
+            <button class="mcard" data-suit="♣" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♣</span><span class="mcard__name">Hambúrguer Mad Hatter<small>13,00 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♣</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#8d603c" src="/img/menu/hamburguer.webp" srcset="/img/menu/hamburguer-640.webp 640w, /img/menu/hamburguer.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">queijo da ilha, cebola caramelizada, jalapeños e maionese</span></span>
             </button>
-            <button class="mcard" data-suit="♥" data-cursor="Come-me" aria-label="Ovos Turcos: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♥</span><span class="mcard__name">Ovos Turcos<small>12,00 €</small></span><span class="mcard__corner mcard__corner--b">♥</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/turcos.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">iogurte grego, ovos escalfados, manteiga de piri-piri e focaccia</span></span>
+            <button class="mcard" data-suit="♥" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♥</span><span class="mcard__name">Ovos Turcos<small>12,00 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♥</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#bd8b50" src="/img/menu/turcos.webp" srcset="/img/menu/turcos-640.webp 640w, /img/menu/turcos.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">iogurte grego, ovos escalfados, manteiga de piri-piri e focaccia</span></span>
             </button>
-            <button class="mcard" data-suit="♠" data-cursor="Bebe-me" aria-label="Café de especialidade: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♠</span><span class="mcard__name">Café de especialidade<small>1,80 €</small></span><span class="mcard__corner mcard__corner--b">♠</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/cafe.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">do expresso ao V60, 100% arábica, que desperta até o mais sonolento Coelho Branco</span></span>
+            <button class="mcard" data-suit="♠" data-cursor="Bebe-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♠</span><span class="mcard__name">Café de especialidade<small>1,80 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♠</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#ae7e4c" src="/img/menu/cafe.webp" srcset="/img/menu/cafe-640.webp 640w, /img/menu/cafe.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">do expresso ao V60, 100% arábica, que desperta até o mais sonolento Coelho Branco</span></span>
             </button>
-            <button class="mcard" data-suit="♦" data-cursor="Come-me" aria-label="Bowl de Iogurte: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♦</span><span class="mcard__name">Bowl de Iogurte<small>9,00 €</small></span><span class="mcard__corner mcard__corner--b">♦</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/bowl-iogurte.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">iogurte grego ligeiro, fruta fresca, granola e mel</span></span>
+            <button class="mcard" data-suit="♦" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♦</span><span class="mcard__name">Bowl de Iogurte<small>9,00 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♦</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#a0886c" src="/img/menu/bowl-iogurte.webp" srcset="/img/menu/bowl-iogurte-640.webp 640w, /img/menu/bowl-iogurte.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">iogurte grego ligeiro, fruta fresca, granola e mel</span></span>
             </button>
-            <button class="mcard" data-suit="♣" data-cursor="Come-me" aria-label="Bagel de Salmão: virar a carta">
-              <span class="mcard__face mcard__front"><span class="mcard__corner">♣</span><span class="mcard__name">Bagel de Salmão<small>13,00 €</small></span><span class="mcard__corner mcard__corner--b">♣</span></span>
-              <span class="mcard__face mcard__back"><img src="/img/menu/bagels.webp" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">salmão fumado, abacate, queijo creme, espinafres e alcaparras</span></span>
+            <button class="mcard" data-suit="♣" data-cursor="Come-me">
+              <span class="mcard__face mcard__front"><span class="mcard__corner" aria-hidden="true">♣</span><span class="mcard__name">Bagel de Salmão<small>13,00 €</small></span><span class="mcard__corner mcard__corner--b" aria-hidden="true">♣</span></span>
+              <span class="mcard__face mcard__back"><img style="background-color:#9f7146" src="/img/menu/bagels.webp" srcset="/img/menu/bagels-640.webp 640w, /img/menu/bagels.webp 900w" sizes="(max-width: 640px) 160px, 270px" alt="" width="900" height="675" loading="lazy"><span class="mcard__desc">salmão fumado, abacate, queijo creme, espinafres e alcaparras</span></span>
             </button>
           </div>
 
@@ -273,7 +271,7 @@
         </div>
         <div class="split__media">
           <figure class="frame frame--tilt-r frame--big frame--wide" data-ripple>
-            <img src="/img/lantern/l-03.webp" alt="Mesa de brunch: ovos beneditinos, panquecas, bowl de fruta, sumo e café" width="1400" height="1000" loading="lazy">
+            <img style="background-color:#9b683b" src="/img/lantern/l-03.webp" srcset="/img/lantern/l-03-960.webp 960w, /img/lantern/l-03.webp 1400w" sizes="(max-width: 640px) 272px, 481px" alt="Mesa de brunch: ovos beneditinos, panquecas, bowl de fruta, sumo e café" width="1400" height="1000" loading="lazy">
             <span class="tag" id="drinkme"><i></i>Come-me</span>
           </figure>
         </div>
@@ -281,15 +279,15 @@
       <div class="strip-wrap">
         <button class="strip__nav strip__nav--l" aria-label="Fotografias anteriores" data-cursor="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="strip__nav strip__nav--r" aria-label="Mais fotografias" data-cursor="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="strip" data-dir="1" aria-label="Fotografias de bebidas e pratos">
+      <div class="strip" data-dir="1" role="region" tabindex="0" aria-label="Fotografias de bebidas e pratos">
         <div class="strip__track">
-          <figure class="polaroid"><img src="/img/p-cappuccino-3.webp" alt="Três cafés com latte art e pétalas de rosa" width="1200" height="1600" loading="lazy"><figcaption>Três cafés, três histórias</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-bowl-yogurt.webp" alt="Bowl de iogurte com fruta ao lado de um livro e um matcha" width="1199" height="1600" loading="lazy"><figcaption>Bowl, livro e matcha</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-oporto-frame.webp" alt="O'Porto Iced Latte com pastel de nata, sob folhas" width="1400" height="1000" loading="lazy"><figcaption>O'Porto Iced Latte</figcaption></figure>
-          <figure class="polaroid"><img src="/img/g-matcha-cookie.webp" alt="Bolacha de matcha e flor de sal em forma de garrafa Drink Me sobre um café" width="918" height="1400" loading="lazy"><figcaption>Bolacha matcha e flor de sal</figcaption></figure>
-          <figure class="polaroid"><img src="/img/g-latte-art.webp" alt="Duas chávenas de café com latte art" width="820" height="1400" loading="lazy"><figcaption>Latte art</figcaption></figure>
-          <figure class="polaroid"><img src="/img/pancake.webp" alt="Panquecas Rainha de Copas" width="1050" height="1400" loading="lazy"><figcaption>Panquecas Rainha de Copas</figcaption></figure>
-          <figure class="polaroid"><img src="/img/p-brunch.webp" alt="Bowl de fruta, livro aberto e matcha latte" width="1199" height="1600" loading="lazy"><figcaption>Brunch com livro</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#af8151" src="/img/p-cappuccino-3.webp" srcset="/img/p-cappuccino-3-640.webp 640w, /img/p-cappuccino-3.webp 1200w" sizes="(max-width: 640px) 194px, 253px" alt="Três cafés com latte art e pétalas de rosa" width="1200" height="1600" loading="lazy"><figcaption>Três cafés, três histórias</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#a28560" src="/img/p-bowl-yogurt.webp" srcset="/img/p-bowl-yogurt-640.webp 640w, /img/p-bowl-yogurt.webp 1199w" sizes="(max-width: 640px) 194px, 253px" alt="Bowl de iogurte com fruta ao lado de um livro e um matcha" width="1199" height="1600" loading="lazy"><figcaption>Bowl, livro e matcha</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#65632e" src="/img/p-oporto-frame.webp" srcset="/img/p-oporto-frame-640.webp 640w, /img/p-oporto-frame.webp 1400w" sizes="(max-width: 640px) 194px, 253px" alt="O'Porto Iced Latte com pastel de nata, sob folhas" width="1400" height="1000" loading="lazy"><figcaption>O'Porto Iced Latte</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#ab8c64" src="/img/g-matcha-cookie.webp" srcset="/img/g-matcha-cookie-640.webp 640w, /img/g-matcha-cookie.webp 918w" sizes="(max-width: 640px) 194px, 253px" alt="Bolacha de matcha e flor de sal em forma de garrafa Drink Me sobre um café" width="918" height="1400" loading="lazy"><figcaption>Bolacha matcha e flor de sal</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#b1a68c" src="/img/g-latte-art.webp" srcset="/img/g-latte-art-640.webp 640w, /img/g-latte-art.webp 820w" sizes="(max-width: 640px) 194px, 253px" alt="Duas chávenas de café com latte art" width="820" height="1400" loading="lazy"><figcaption>Latte art</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#aa7855" src="/img/pancake.webp" alt="Panquecas Rainha de Copas" width="1050" height="1400" loading="lazy"><figcaption>Panquecas Rainha de Copas</figcaption></figure>
+          <figure class="polaroid"><img style="background-color:#ac9070" src="/img/p-brunch.webp" srcset="/img/p-brunch-640.webp 640w, /img/p-brunch.webp 1199w" sizes="(max-width: 640px) 194px, 253px" alt="Bowl de fruta, livro aberto e matcha latte" width="1199" height="1600" loading="lazy"><figcaption>Brunch com livro</figcaption></figure>
         </div></div>
         <p class="strip__hint" aria-hidden="true">Arrasta ou desliza <span>→</span></p>
       </div>
@@ -298,7 +296,7 @@
 
     <!-- ========== SIGNATURE COFFEE ========== -->
     <section class="landing landing--dark" id="cafes">
-      <img class="cafes__backdrop" src="/img/p-maquina.webp" alt="" width="1451" height="1084" loading="lazy">
+      <img style="background-color:#93633b" class="cafes__backdrop" src="/img/p-maquina.webp" srcset="/img/p-maquina-960.webp 960w, /img/p-maquina.webp 1451w" sizes="100vw" alt="" width="1451" height="1084" loading="lazy">
       <div class="wrap cafes__head">
         <div class="chapter"><svg class="chapter__rule" viewBox="0 0 600 30" preserveAspectRatio="none"><path d="M0 15 C 60 5, 120 25, 180 15 S 300 5, 360 15 S 480 25, 600 15" /></svg><img class="chapter__heart" src="/img/heart.webp" alt="" width="150" height="152"></div>
         <p class="eyebrow">Capítulo IV</p>
@@ -309,7 +307,7 @@
       <div class="shelf-wrap">
         <button class="strip__nav strip__nav--l" aria-label="Café anterior" data-cursor="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="strip__nav strip__nav--r" aria-label="Café seguinte" data-cursor="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="shelf" id="shelf">
+        <div class="shelf" id="shelf" role="region" tabindex="0" aria-label="Os seis cafés de assinatura">
           <div class="shelf__track">
           <figure class="drink" data-cursor="O'Porto Iced Latte">
             <div class="drink__art"><img src="/img/cut/oporto-latte.webp" alt="O'Porto Iced Latte" width="610" height="1024" loading="lazy"></div>
@@ -351,11 +349,11 @@
       <div class="wrap split">
         <div class="split__media">
           <div class="door" id="door" data-cursor="Entrar">
-            <div class="door__room"><img src="/img/p-cave.webp" alt="A sala privada: mesa vermelha sob uma abóbada de pedra, com discos tecidos na parede" width="1200" height="1600" loading="lazy"></div>
+            <div class="door__room"><img style="background-color:#927158" src="/img/p-cave.webp" srcset="/img/p-cave-960.webp 960w, /img/p-cave.webp 1200w" sizes="(max-width: 640px) 281px, 498px" alt="A sala privada: mesa vermelha sob uma abóbada de pedra, com discos tecidos na parede" width="1200" height="1600" loading="lazy"></div>
             <div class="door__leaf"><span class="door__knob"></span><span class="door__plate">Sala Privada</span></div>
           </div>
           <figure class="frame frame--peek frame--peek-host" data-ripple>
-            <img src="/img/lantern/l-08.webp" alt="Uma colaboradora traz panquecas à sala cheia" width="1400" height="1000" loading="lazy">
+            <img style="background-color:#734a26" src="/img/lantern/l-08.webp" srcset="/img/lantern/l-08-640.webp 640w, /img/lantern/l-08.webp 1400w" sizes="(max-width: 640px) 152px, 269px" alt="Uma colaboradora traz panquecas à sala cheia" width="1400" height="1000" loading="lazy">
           </figure>
         </div>
         <div class="split__text">
@@ -424,10 +422,10 @@
               <path id="rabbitPath" d="M-20 380 C 60 330, 90 360, 150 300 S 240 250, 200 200" fill="none" stroke="none"/>
             </svg>
             <span class="map__pin" aria-hidden="true">♥</span>
-            <span class="map__runner" id="runner" aria-hidden="true"><img src="/img/rabbit-sm.webp" alt="" width="600" height="810"></span>
+            <span class="map__runner" id="runner" aria-hidden="true"><img src="/img/rabbit-sm.webp" alt="" width="445" height="600"></span>
           </div>
           <figure class="frame frame--door" data-ripple>
-            <img src="/img/p-entrada.webp" alt="A fachada verde da Alice in Brewland, com o logótipo no vidro" width="1200" height="1600" loading="lazy">
+            <img style="background-color:#7a623e" src="/img/p-entrada.webp" srcset="/img/p-entrada-640.webp 640w, /img/p-entrada.webp 1200w" sizes="(max-width: 640px) 148px, 224px" alt="A fachada verde da Alice in Brewland, com o logótipo no vidro" width="1200" height="1600" loading="lazy">
             <figcaption>É esta a porta</figcaption>
           </figure>
         </div>
@@ -445,7 +443,7 @@
       <div class="susan" id="susan">
         <div class="susan__wheel" id="wheel">
           <article class="review" style="--i:0"><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><p>“Espaço muitíssimo agradável, ambiente fabuloso. A comida é mesmo muito boa, agradável e surpreendente.”</p></article>
-          <article class="review review--photo" style="--i:1"><img class="review__photo" src="/img/lantern/l-07.webp" alt="" width="1400" height="1000" loading="lazy"><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><p>“A simpatia impera durante todo o dia e o outro ponto alto, são pet friendly… muito recomendável e de acesso fácil!”</p></article>
+          <article class="review review--photo" style="--i:1"><img style="background-color:#7d6449" class="review__photo" src="/img/lantern/l-07.webp" srcset="/img/lantern/l-07-960.webp 960w, /img/lantern/l-07.webp 1400w" sizes="(max-width: 640px) 278px, 358px" alt="" width="1400" height="1000" loading="lazy"><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><p>“A simpatia impera durante todo o dia e o outro ponto alto, são pet friendly… muito recomendável e de acesso fácil!”</p></article>
           <article class="review" style="--i:2"><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><p>“Se você procura um lugar aconchegante e charmoso para tomar um café em um lugar lindo, o Alice in Brewland é uma verdadeira jóia!”</p></article>
         </div>
       </div>
